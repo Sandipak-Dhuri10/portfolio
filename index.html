@@ -548,6 +548,7 @@
       <a href="#education"><span class="verb">GET</span>/education</a>
       <a href="#stack"><span class="verb">GET</span>/stack</a>
       <a href="#contact"><span class="verb">GET</span>/contact</a>
+      <a href="#" id="navAssistant"><span class="verb">GET</span>/assistant</a>
     </nav>
     <div class="status-pill"><span class="dot"></span>open to work</div>
   </div>
@@ -1385,6 +1386,14 @@
       if(panel.classList.contains('open')) closePanel(); else openPanel();
     });
     closeBtn.addEventListener('click', closePanel);
+
+    var navAssistant = document.getElementById('navAssistant');
+    if(navAssistant){
+      navAssistant.addEventListener('click', function(e){
+        e.preventDefault();
+        openPanel();
+      });
+    }
 
     document.addEventListener('keydown', function(e){
       if(e.key === 'Escape' && panel.classList.contains('open')) closePanel();
