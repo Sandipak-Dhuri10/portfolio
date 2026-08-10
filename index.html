@@ -386,6 +386,141 @@
   }
 
   ::selection{background:var(--accent); color:#12100C;}
+
+  /* ---------- AI TERMINAL ASSISTANT ---------- */
+  .ai-fab{
+    position:fixed; right:22px; bottom:22px; z-index:200;
+    width:56px; height:56px; border-radius:50%;
+    background:var(--bg-panel); border:1px solid var(--border);
+    display:flex; align-items:center; justify-content:center;
+    font-family:var(--mono); font-size:18px; font-weight:700; color:var(--accent);
+    cursor:pointer; box-shadow:0 14px 34px -12px rgba(0,0,0,0.65);
+    transition:transform .15s ease, border-color .15s ease;
+  }
+  .ai-fab:hover{transform:translateY(-2px); border-color:var(--accent-line);}
+  .ai-fab .ai-fab-dot{
+    position:absolute; top:2px; right:2px; width:11px; height:11px; border-radius:50%;
+    background:var(--signal); border:2px solid var(--bg-panel);
+    box-shadow:0 0 0 0 rgba(76,175,109,0.6); animation:pulse 2s infinite;
+  }
+  .ai-fab-label{
+    position:absolute; right:66px; bottom:16px;
+    font-family:var(--mono); font-size:11.5px; color:var(--text-dim);
+    background:var(--bg-panel); border:1px solid var(--border); border-radius:6px;
+    padding:6px 10px; white-space:nowrap;
+    opacity:0; transform:translateX(6px); pointer-events:none;
+    transition:opacity .15s ease, transform .15s ease;
+  }
+  .ai-fab:hover .ai-fab-label{opacity:1; transform:translateX(0);}
+  .ai-fab.open .ai-fab-label{display:none;}
+
+  .ai-panel{
+    position:fixed; right:22px; bottom:90px; z-index:200;
+    width:392px; max-width:calc(100vw - 32px);
+    height:min(600px, calc(100vh - 130px));
+    background:var(--bg-panel); border:1px solid var(--border); border-radius:10px;
+    box-shadow:0 30px 70px -25px rgba(0,0,0,0.7);
+    display:flex; flex-direction:column; overflow:hidden;
+    opacity:0; transform:translateY(14px) scale(.98); pointer-events:none;
+    transition:opacity .18s ease, transform .18s ease;
+  }
+  .ai-panel.open{opacity:1; transform:translateY(0) scale(1); pointer-events:auto;}
+
+  .ai-bar{
+    display:flex; align-items:center; gap:8px;
+    padding:11px 12px; border-bottom:1px solid var(--border-soft);
+    background:var(--bg-elevated); flex-shrink:0;
+  }
+  .ai-bar .ai-bar-title{
+    margin-left:6px; font-family:var(--mono); font-size:11.5px; color:var(--text-faint);
+    flex:1;
+  }
+  .ai-close{
+    width:22px; height:22px; border-radius:5px; border:1px solid var(--border);
+    background:transparent; color:var(--text-faint); cursor:pointer;
+    font-family:var(--mono); font-size:13px; line-height:1;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .ai-close:hover{color:var(--text); border-color:var(--accent-line);}
+
+  .ai-messages{
+    flex:1; overflow-y:auto; padding:16px 14px;
+    font-family:var(--mono); font-size:13px;
+    display:flex; flex-direction:column; gap:14px;
+  }
+  .ai-messages::-webkit-scrollbar{width:8px;}
+  .ai-messages::-webkit-scrollbar-thumb{background:var(--border); border-radius:4px;}
+
+  .ai-line{display:flex; gap:8px; align-items:flex-start;}
+  .ai-line .ai-prompt{color:var(--accent); flex-shrink:0;}
+  .ai-line.user .ai-prompt{color:var(--text-faint);}
+  .ai-line .ai-text{color:var(--text-dim); line-height:1.55; white-space:pre-wrap;}
+  .ai-line.user .ai-text{color:var(--text);}
+  .ai-line.system .ai-text{color:var(--text-faint); font-size:12px;}
+
+  .ai-chips{display:flex; flex-wrap:wrap; gap:7px; margin:2px 0 4px 18px;}
+  .ai-chip-btn{
+    font-family:var(--mono); font-size:11.5px; color:var(--text-dim);
+    background:var(--bg-elevated); border:1px solid var(--border);
+    padding:6px 10px; border-radius:20px; cursor:pointer;
+    transition:border-color .15s ease, color .15s ease;
+  }
+  .ai-chip-btn:hover{border-color:var(--accent-line); color:var(--accent);}
+
+  .ai-btn-row{display:flex; flex-wrap:wrap; gap:8px; margin:2px 0 4px 18px;}
+  .ai-btn{
+    font-family:var(--mono); font-size:11.5px;
+    padding:8px 12px; border-radius:6px; border:1px solid var(--border);
+    background:var(--bg-elevated); color:var(--text-dim);
+    display:inline-flex; align-items:center; gap:6px; cursor:pointer; text-decoration:none;
+    transition:border-color .15s ease, color .15s ease;
+  }
+  .ai-btn:hover{border-color:var(--accent-line); color:var(--accent);}
+  .ai-btn.primary{background:var(--accent); border-color:var(--accent); color:#12100C; font-weight:600;}
+  .ai-btn.primary:hover{background:#F0954B; color:#12100C;}
+
+  .ai-card{
+    margin:2px 0 4px 18px;
+    background:var(--bg-elevated); border:1px solid var(--border); border-radius:7px;
+    padding:13px 14px; max-width:310px;
+  }
+  .ai-card + .ai-card{margin-top:8px;}
+  .ai-card-name{font-family:var(--sans); font-size:13.5px; font-weight:700; color:var(--text); margin-bottom:3px;}
+  .ai-card-dates{font-size:10.5px; color:var(--text-faint); margin-bottom:7px;}
+  .ai-card-desc{font-size:12px; color:var(--text-dim); line-height:1.5; margin-bottom:9px;}
+  .ai-card-stack{display:flex; flex-wrap:wrap; gap:5px; margin-bottom:10px;}
+  .ai-card-chip{font-size:10px; color:var(--text-faint); border:1px solid var(--border-soft); padding:2px 7px; border-radius:4px;}
+
+  .ai-typing{display:flex; gap:4px; padding-left:18px;}
+  .ai-typing span{width:5px; height:5px; border-radius:50%; background:var(--text-faint); animation:aiTyping 1.1s infinite ease-in-out;}
+  .ai-typing span:nth-child(2){animation-delay:.15s;}
+  .ai-typing span:nth-child(3){animation-delay:.3s;}
+  @keyframes aiTyping{0%,60%,100%{opacity:.25; transform:translateY(0);} 30%{opacity:1; transform:translateY(-2px);}}
+
+  .ai-inputbar{
+    flex-shrink:0; border-top:1px solid var(--border-soft);
+    display:flex; align-items:center; gap:8px; padding:10px 12px;
+    background:var(--bg-elevated);
+  }
+  .ai-inputbar .ai-prompt{color:var(--accent); font-family:var(--mono); font-size:13px; flex-shrink:0;}
+  .ai-input{
+    flex:1; background:transparent; border:none; outline:none;
+    color:var(--text); font-family:var(--mono); font-size:13px;
+  }
+  .ai-input::placeholder{color:var(--text-faint);}
+  .ai-send{
+    background:none; border:none; color:var(--text-faint); cursor:pointer;
+    font-family:var(--mono); font-size:15px; flex-shrink:0;
+  }
+  .ai-send:hover{color:var(--accent);}
+
+  @media(max-width:480px){
+    .ai-panel{
+      right:12px; left:12px; bottom:86px; width:auto;
+      height:min(560px, calc(100vh - 120px));
+    }
+    .ai-fab{right:16px; bottom:16px;}
+  }
 </style>
 </head>
 <body>
@@ -570,7 +705,7 @@
     <div class="pom reveal">
       <div class="pom-comment">&lt;!-- languages --&gt;</div>
       <div class="chip-row">
-        <span class="chip">Java</span><span class="chip">SQL</span><span class="chip">C++</span><span class="chip">JavaScript</span>
+        <span class="chip">Java</span><span class="chip">SQL</span><span class="chip">C++</span>
       </div>
 
       <div class="pom-comment">&lt;!-- backend &amp; frameworks --&gt;</div>
@@ -801,6 +936,26 @@
   </div>
 </footer>
 
+<div class="ai-fab-label" id="aiFabLabel">ask-sandipak --help</div>
+<button class="ai-fab" id="aiFab" aria-haspopup="dialog" aria-expanded="false" aria-controls="aiPanel" title="Ask about Sandipak">
+  <span id="aiFabIcon">&gt;_</span>
+  <span class="ai-fab-dot" aria-hidden="true"></span>
+</button>
+
+<div class="ai-panel" id="aiPanel" role="dialog" aria-modal="false" aria-labelledby="aiPanelTitle">
+  <div class="ai-bar">
+    <span class="tdot r"></span><span class="tdot y"></span><span class="tdot g"></span>
+    <span class="ai-bar-title" id="aiPanelTitle">recruiter@ask-sandipak:~</span>
+    <button class="ai-close" id="aiClose" aria-label="Close chat">✕</button>
+  </div>
+  <div class="ai-messages" id="aiMessages"></div>
+  <div class="ai-inputbar">
+    <span class="ai-prompt">$</span>
+    <input class="ai-input" id="aiInput" type="text" placeholder="Ask about skills, projects, why hire..." autocomplete="off">
+    <button class="ai-send" id="aiSend" aria-label="Send">↵</button>
+  </div>
+</div>
+
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
 
@@ -878,6 +1033,369 @@
       })();
     }
     typeLine();
+  })();
+
+  // ============================================================
+  // AI Terminal Assistant — 100% grounded, keyword-matched Q&A.
+  // No external API calls, no LLM, no hallucination risk: every
+  // response below is pulled verbatim from the data already on
+  // this page. Unmatched questions get an honest fallback.
+  // ============================================================
+  (function(){
+
+    var KB = {
+      name: 'Sandipak Dhuri',
+      role: 'Java Backend Developer',
+      location: 'Pune, Maharashtra, India',
+      education_summary: 'B.Tech in Computer Science & Engineering, MIT ADT University (CGPA 8.33)',
+      status: 'Open to full-time Java Backend Developer / Cloud Engineer roles starting mid-2026',
+      email: 'dsandipak@gmail.com',
+      github: 'https://github.com/Sandipak-Dhuri10',
+      linkedin: 'https://www.linkedin.com/in/sandipak-dhuri-802a83259/',
+      resume: 'https://docs.google.com/document/d/e/2PACX-1vRDSw6QmBVYlXiCd3ZLgtHHbd8qNec_I4SvwmKRFbxW9_G551Cj3Y7fh023SCl-3Q/pub',
+
+      about: "Sandipak builds backend systems that handle real scale. B.Tech in Computer Science & Engineering from MIT ADT University (CGPA 8.33), and the last three years going deep on Java, Spring Boot, and cloud infrastructure — ingestion pipelines, authentication systems, and full-stack platforms, built end to end.\n\nComfortable across AWS (EC2, RDS, IAM, VPC), Docker, and both SQL and NoSQL databases (MySQL, PostgreSQL, MongoDB). AWS Academy Cloud Foundations certified and OCI Foundations Associate certified.\n\nCurrently looking for full-time Java Backend Developer or Cloud Engineer roles starting mid-2026.",
+
+      why_hire: "Three things stand out on Sandipak's record:\n\n1. He ships production-shaped backends, not tutorials — JWT auth with tiered RBAC, deduplication at 1,000+ events/sec, layered architecture with real test coverage (JUnit/Mockito).\n2. He's led a 6-person team through a full AI project — from architecture to a published research paper (JETIR, Nov 2024) — showing he can own scope beyond just writing code.\n3. He pairs core Java/Spring Boot depth with genuine cloud fluency (AWS services, IaC with Terraform, cost/HA concepts) — useful for teams that want backend + cloud in one hire.\n\nHe's open to full-time Java Backend Developer or Cloud Engineer roles starting mid-2026.",
+
+      skills: {
+        'Languages': ['Java', 'SQL', 'C++'],
+        'Backend & Frameworks': ['Spring Boot', 'Spring MVC', 'Spring Security', 'Spring Framework', 'Hibernate', 'JDBC', 'JSP', 'RESTful WebServices', 'JWT', 'Microservices'],
+        'Data': ['MySQL', 'PostgreSQL', 'MongoDB'],
+        'Cloud Platform (AWS)': ['EC2', 'S3', 'IAM', 'Lambda', 'VPC', 'RDS', 'DynamoDB', 'CloudWatch', 'SNS', 'EventBridge', 'Route 53', 'CloudFront'],
+        'Cloud Concepts': ['IaaS & PaaS', 'High Availability', 'Scalability', 'Cost Optimization', 'Shared Responsibility Model', 'Cloud Security'],
+        'IaC & Automation': ['Terraform', 'AWS CLI', 'Python (Boto3)'],
+        'Platforms & Tooling': ['Oracle Cloud Infrastructure', 'Docker', 'Git', 'GitHub'],
+        'Tools & Practice': ['Maven', 'Postman', 'JUnit', 'Mockito', 'OOP', 'Data Structures & Algorithms', 'SDLC', 'Computer Networking']
+      },
+
+      projects: [
+        {
+          id: 'authdocs',
+          name: 'Legal Document Authentication & Verification System',
+          dates: 'Jul 2024 – May 2026',
+          desc: 'Led a 6-person team to build an AI-powered forgery detection system for Indian identity documents (Aadhaar, PAN, Driving License) — 85–90% detection accuracy across a multi-layer forensic pipeline. Co-authored a research paper published in JETIR (Nov 2024).',
+          stack: ['Python', 'Flask/Django', 'FastAPI', 'React.js', 'PyTorch', 'OpenCV', 'ResNet-50', 'Docker'],
+          github: 'https://github.com/Sandipak-Dhuri10/AuthDocs',
+          keywords: ['authdocs', 'forgery', 'legal document', 'aadhaar', 'ai project', 'ai-based', 'ml project', 'research paper', 'jetir']
+        },
+        {
+          id: 'finance',
+          name: 'Finance Dashboard Backend',
+          dates: 'Feb 2026 – Apr 2026',
+          desc: 'A production-style backend for managing financial records — JWT auth with role-based access across 3 tiers, 15+ REST endpoints, analytics APIs, JPA-based search/filtering, and full JUnit/Mockito test coverage.',
+          stack: ['Java 21', 'Spring Boot', 'Spring Security', 'JWT', 'PostgreSQL', 'JUnit 5', 'Mockito'],
+          github: 'https://github.com/Sandipak-Dhuri10/finance-dashboard-backend',
+          keywords: ['finance dashboard', 'finance', 'dashboard backend']
+        },
+        {
+          id: 'manufacturing',
+          name: 'Manufacturing Events Processing Backend',
+          dates: 'Dec 2025 – Jan 2026',
+          desc: 'Backend to ingest, deduplicate, and process time-series manufacturing events at scale — "latest-received-wins" dedup, thread-safe processing without in-memory locking, optimized for 1,000+ events/sec (~30% efficiency gain).',
+          stack: ['Java 21', 'Spring Boot 3', 'PostgreSQL', 'Spring Data JPA', 'HikariCP', 'REST APIs'],
+          github: 'https://github.com/Sandipak-Dhuri10/manufacturing-events-processor',
+          keywords: ['manufacturing', 'events processing', 'event processing', 'dedup', 'deduplication']
+        },
+        {
+          id: 'termtrack',
+          name: 'Term-Track System',
+          dates: 'Jan 2024 – Jun 2024',
+          desc: 'University management app automating term grant slip generation, cutting manual admin effort by ~40%. Awarded an official Government of India copyright on the underlying algorithm.',
+          stack: ['Java', 'MySQL', 'JDBC', 'Apache Tomcat', 'Maven', 'JavaScript'],
+          github: 'https://github.com/Sandipak-Dhuri10/TermTrack',
+          keywords: ['term-track', 'termtrack', 'term track', 'grant slip', 'government copyright']
+        }
+      ],
+
+      certifications: [
+        { name: 'OCI Foundations Associate', meta: 'Oracle · Issued Oct 2025 · Expires Oct 2027' },
+        { name: 'AWS Academy Graduate — Cloud Foundations', meta: 'Amazon Web Services · Issued May 2025' },
+        { name: 'SQL: A Practical Introduction for Querying Databases', meta: 'IBM · Issued Jul 2024' },
+        { name: 'Foundations: Data, Data, Everywhere', meta: 'Google · Issued Jul 2024' },
+        { name: 'Java Training', meta: 'Spoken Tutorial Project, IIT Bombay · Issued Apr 2024' },
+        { name: 'Networking Basics', meta: 'Cisco Networking Academy · Issued Apr 2024' }
+      ],
+
+      education: [
+        { inst: 'MIT ADT University, Pune', degree: 'B.Tech, Computer Science & Engineering', dates: 'Sep 2022 – Jun 2026', grade: 'CGPA 8.33/10' },
+        { inst: 'Shree Damodar Higher Secondary School Of Science, Margao', degree: 'HSSC (12th), Science', dates: 'Jun 2021 – May 2022', grade: 'Grade 76.17%' },
+        { inst: 'Matoshree Indirabai Baburao Khandeparkar High School, Khandepar', degree: 'SSC (10th)', dates: 'Jun 2019 – May 2020', grade: 'Grade 89.17%' }
+      ]
+    };
+
+    function escapeRegex(s){ return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+    function hasKeyword(msg, kw){
+      // word-boundary match so short keywords (e.g. "hi") don't false-match
+      // inside unrelated words (e.g. "hire"). \b works fine for multi-word
+      // phrases too since spaces are literal boundaries either side.
+      return new RegExp('\\b' + escapeRegex(kw) + '\\b', 'i').test(msg);
+    }
+
+    function findProjectByKeyword(msg){
+      for(var i=0;i<KB.projects.length;i++){
+        var p = KB.projects[i];
+        for(var j=0;j<p.keywords.length;j++){
+          if(hasKeyword(msg, p.keywords[j])) return p;
+        }
+      }
+      return null;
+    }
+
+    var INTENTS = [
+      { id:'greeting', kws:['hi','hello','hey','yo','hola','greetings'],
+        run:function(){ return { text:"Hey — I'm a scripted assistant trained only on Sandipak's portfolio data. Ask me about his skills, projects, education, or why you should hire him.", chips:['Why hire Sandipak?','Show projects','Skills?'] }; } },
+
+      { id:'help', kws:['help','commands','options','what can you ask','what can i ask'],
+        run:function(){ return { text:"Try asking about:\n  about · skills · projects · why hire · education · certifications · contact · resume · availability\n\nOr click a suggestion below.", chips:['About Sandipak','Skills?','Projects?','Why hire?'] }; } },
+
+      { id:'about', kws:['about','who is sandipak','tell me about','introduce','background','summary','who are you'],
+        run:function(){ return { text:KB.about, buttons:[{label:'View Résumé', href:KB.resume, primary:true},{label:'LinkedIn', href:KB.linkedin}] }; } },
+
+      { id:'why_hire', kws:['why hire','why should we hire','why you','strengths','what makes you','hire sandipak','stand out','stands out'],
+        run:function(){ return { text:KB.why_hire, buttons:[{label:'View Résumé', href:KB.resume, primary:true}] }; } },
+
+      { id:'skills', kws:['skill','skills','tech stack','technologies','stack','what does he know','languages','know'],
+        run:function(){
+          var lines = [];
+          for(var group in KB.skills){ lines.push(group + ': ' + KB.skills[group].join(', ')); }
+          return { text:'Skills, grouped:\n\n' + lines.join('\n\n') };
+        } },
+
+      { id:'education', kws:['education','degree','university','college','cgpa','academics','school','12th','10th','mit adt','mit'],
+        run:function(){
+          var lines = KB.education.map(function(e){ return e.inst + ' — ' + e.degree + ' (' + e.dates + ') · ' + e.grade; });
+          return { text:'Education:\n\n' + lines.join('\n\n') };
+        } },
+
+      { id:'certifications', kws:['certification','certifications','certificate','certificates','certified','badges'],
+        run:function(){
+          var lines = KB.certifications.map(function(c){ return c.name + ' — ' + c.meta; });
+          return { text:'Certifications (6):\n\n' + lines.join('\n') };
+        } },
+
+      { id:'availability', kws:['available','availability','notice period','when can you join','when can he join','open to work','joining date'],
+        run:function(){ return { text:KB.status + '.\nBased in ' + KB.location + '.' }; } },
+
+      { id:'resume', kws:['resume','cv','download resume'],
+        run:function(){ return { text:'Here you go:', buttons:[{label:'View Résumé', href:KB.resume, primary:true}] }; } },
+
+      { id:'contact', kws:['contact','email','reach','connect','get in touch','phone','linkedin'],
+        run:function(){ return { text:'Best ways to reach Sandipak:', buttons:[
+          {label:'✉ ' + KB.email, href:'mailto:'+KB.email, primary:true},
+          {label:'LinkedIn', href:KB.linkedin},
+          {label:'GitHub', href:KB.github}
+        ] }; } },
+
+      { id:'projects', kws:['project','projects','work','built','portfolio projects','what has he built','github'],
+        run:function(){ return { text:'Here are all 4 projects:', cards:KB.projects }; } }
+    ];
+
+    function matchIntent(raw){
+      var msg = raw.toLowerCase().trim();
+      if(!msg) return null;
+
+      var proj = findProjectByKeyword(msg);
+      if(proj){ return { text:proj.name + ':', cards:[proj] }; }
+
+      var best = null, bestScore = 0;
+      for(var i=0;i<INTENTS.length;i++){
+        var intent = INTENTS[i];
+        var score = 0;
+        for(var j=0;j<intent.kws.length;j++){
+          if(hasKeyword(msg, intent.kws[j])) score++;
+        }
+        if(score >= bestScore && score > 0){ bestScore = score; best = intent; }
+      }
+      if(best) return best.run();
+      return null;
+    }
+
+    // ---------------- Rendering ----------------
+    var panel = document.getElementById('aiPanel');
+    var fab = document.getElementById('aiFab');
+    var fabLabel = document.getElementById('aiFabLabel');
+    var closeBtn = document.getElementById('aiClose');
+    var messages = document.getElementById('aiMessages');
+    var input = document.getElementById('aiInput');
+    var sendBtn = document.getElementById('aiSend');
+
+    var history = [];
+    var historyIdx = -1;
+    var opened = false;
+
+    function scrollToEnd(){ messages.scrollTop = messages.scrollHeight; }
+
+    function addLine(role, text){
+      var line = document.createElement('div');
+      line.className = 'ai-line' + (role === 'user' ? ' user' : '');
+      var p = document.createElement('span');
+      p.className = 'ai-prompt';
+      p.textContent = role === 'user' ? '$' : '>';
+      var t = document.createElement('span');
+      t.className = 'ai-text';
+      t.textContent = text;
+      line.appendChild(p); line.appendChild(t);
+      messages.appendChild(line);
+      scrollToEnd();
+    }
+
+    function addSystemLine(text){
+      var line = document.createElement('div');
+      line.className = 'ai-line system';
+      var p = document.createElement('span');
+      p.className = 'ai-prompt';
+      p.textContent = '#';
+      var t = document.createElement('span');
+      t.className = 'ai-text';
+      t.textContent = text;
+      line.appendChild(p); line.appendChild(t);
+      messages.appendChild(line);
+      scrollToEnd();
+    }
+
+    function addChips(list){
+      var row = document.createElement('div');
+      row.className = 'ai-chips';
+      list.forEach(function(label){
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'ai-chip-btn';
+        b.textContent = label;
+        b.addEventListener('click', function(){ submitMessage(label); });
+        row.appendChild(b);
+      });
+      messages.appendChild(row);
+      scrollToEnd();
+    }
+
+    function addButtons(list){
+      var row = document.createElement('div');
+      row.className = 'ai-btn-row';
+      list.forEach(function(b){
+        var a = document.createElement('a');
+        a.className = 'ai-btn' + (b.primary ? ' primary' : '');
+        a.href = b.href; a.target = '_blank'; a.rel = 'noopener';
+        a.textContent = b.label;
+        row.appendChild(a);
+      });
+      messages.appendChild(row);
+      scrollToEnd();
+    }
+
+    function addProjectCards(list){
+      list.forEach(function(p){
+        var card = document.createElement('div');
+        card.className = 'ai-card';
+
+        var name = document.createElement('div');
+        name.className = 'ai-card-name';
+        name.textContent = p.name;
+        card.appendChild(name);
+
+        var dates = document.createElement('div');
+        dates.className = 'ai-card-dates';
+        dates.textContent = p.dates;
+        card.appendChild(dates);
+
+        var desc = document.createElement('div');
+        desc.className = 'ai-card-desc';
+        desc.textContent = p.desc;
+        card.appendChild(desc);
+
+        var stackRow = document.createElement('div');
+        stackRow.className = 'ai-card-stack';
+        p.stack.slice(0,6).forEach(function(s){
+          var chip = document.createElement('span');
+          chip.className = 'ai-card-chip';
+          chip.textContent = s;
+          stackRow.appendChild(chip);
+        });
+        card.appendChild(stackRow);
+
+        var link = document.createElement('a');
+        link.className = 'ai-btn primary';
+        link.href = p.github; link.target = '_blank'; link.rel = 'noopener';
+        link.textContent = 'View On GitHub →';
+        card.appendChild(link);
+
+        messages.appendChild(card);
+      });
+      scrollToEnd();
+    }
+
+    function addTyping(){
+      var t = document.createElement('div');
+      t.className = 'ai-typing';
+      t.id = 'aiTypingIndicator';
+      t.innerHTML = '<span></span><span></span><span></span>';
+      messages.appendChild(t);
+      scrollToEnd();
+      return t;
+    }
+
+    function submitMessage(text){
+      text = text.trim();
+      if(!text) return;
+      addLine('user', text);
+      history.push(text);
+      historyIdx = history.length;
+      input.value = '';
+
+      var typingEl = addTyping();
+      var delay = 380 + Math.random()*260;
+      setTimeout(function(){
+        typingEl.remove();
+        var result = matchIntent(text);
+        if(!result){
+          addLine('bot', "Command not recognised. I only answer from Sandipak's portfolio data — try one of these:");
+          addChips(['About Sandipak','Skills?','Projects?','Why hire?','Education','Certifications','Contact']);
+          return;
+        }
+        addLine('bot', result.text);
+        if(result.cards) addProjectCards(result.cards);
+        if(result.buttons) addButtons(result.buttons);
+        if(result.chips) addChips(result.chips);
+      }, delay);
+    }
+
+    function openPanel(){
+      panel.classList.add('open');
+      fab.classList.add('open');
+      fab.setAttribute('aria-expanded','true');
+      if(!opened){
+        opened = true;
+        addSystemLine('connecting to sandipak://profile ... done.');
+        addLine('bot', "Hi, I'm a scripted assistant — every answer here is pulled directly from Sandipak's portfolio, nothing invented. Ask about his skills, projects, education, or why to hire him.");
+        addChips(['Why hire Sandipak?','Show projects','Skills?','Contact']);
+      }
+      setTimeout(function(){ input.focus(); }, 150);
+    }
+
+    function closePanel(){
+      panel.classList.remove('open');
+      fab.classList.remove('open');
+      fab.setAttribute('aria-expanded','false');
+    }
+
+    fab.addEventListener('click', function(){
+      if(panel.classList.contains('open')) closePanel(); else openPanel();
+    });
+    closeBtn.addEventListener('click', closePanel);
+
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Escape' && panel.classList.contains('open')) closePanel();
+    });
+
+    sendBtn.addEventListener('click', function(){ submitMessage(input.value); });
+    input.addEventListener('keydown', function(e){
+      if(e.key === 'Enter'){ submitMessage(input.value); }
+      else if(e.key === 'ArrowUp'){
+        if(history.length){ historyIdx = Math.max(0, historyIdx-1); input.value = history[historyIdx] || ''; e.preventDefault(); }
+      } else if(e.key === 'ArrowDown'){
+        if(history.length){ historyIdx = Math.min(history.length, historyIdx+1); input.value = history[historyIdx] || ''; e.preventDefault(); }
+      }
+    });
   })();
 </script>
 
